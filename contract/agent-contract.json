@@ -1293,6 +1293,100 @@
       }
     },
     {
+      "id": "layer.add_music",
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "atTime": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "code": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "duration": {
+            "exclusiveMinimum": 0,
+            "maximum": 300,
+            "type": "number"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "layer.set_music_code",
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "duration": {
+            "exclusiveMinimum": 0,
+            "maximum": 300,
+            "type": "number"
+          },
+          "layerId": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "layerId",
+          "code"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "layer.update_music",
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "layerId": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "patch": {
+            "additionalProperties": false,
+            "properties": {
+              "audioFadeIn": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "audioFadeOut": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "audioVolume": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "muted": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "layerId",
+          "patch"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "layer.duplicate",
       "input": {
         "additionalProperties": false,
@@ -2372,7 +2466,7 @@
       }
     }
   ],
-  "contractDigest": "gifgun-editor-v1-6a621cc1b23b6732",
+  "contractDigest": "gifgun-editor-v1-9d82789060a9c0a1",
   "formatVersion": 1,
   "protocol": {
     "major": 1,
@@ -2472,6 +2566,10 @@
                     },
                     {
                       "const": "invalid_animation_source",
+                      "type": "string"
+                    },
+                    {
+                      "const": "invalid_music_code",
                       "type": "string"
                     },
                     {
