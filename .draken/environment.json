@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "image": "node:22-bookworm",
+  "setup": [
+    {
+      "name": "Install the Rust toolchain named in rust-toolchain.toml into target/.toolchain",
+      "argv": [
+        "sh",
+        "-c",
+        "set -e; t=/workspace/target/.toolchain; export RUSTUP_HOME=$t/rustup CARGO_HOME=$t/cargo; mkdir -p \"$t\" \"$HOME/bin\"; v=$(sed -n 's/^channel *= *\"\\(.*\\)\"/\\1/p' rust-toolchain.toml); curl -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal --default-toolchain \"$v\" -c rustfmt -c clippy >/dev/null 2>&1; for c in cargo rustc rustfmt rustdoc cargo-fmt cargo-clippy clippy-driver rustup; do printf '#!/bin/sh\\nexport RUSTUP_HOME=%s CARGO_HOME=%s\\nexec %s/bin/%s \"$@\"\\n' \"$RUSTUP_HOME\" \"$CARGO_HOME\" \"$CARGO_HOME\" \"$c\" > \"$HOME/bin/$c\"; chmod +x \"$HOME/bin/$c\"; done; \"$HOME/bin/cargo\" --version"
+      ]
+    },
+    {
+      "name": "Install GitHub CLI into $HOME/bin (checksum verified)",
+      "argv": [
+        "sh",
+        "-c",
+        "set -e; v=2.106.1; f=/tmp/gh_${v}_linux_amd64; mkdir -p \"$HOME/bin\"; curl -fsSL -o $f.tar.gz https://github.com/cli/cli/releases/download/v$v/gh_${v}_linux_amd64.tar.gz; echo \"1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d  $f.tar.gz\" | sha256sum -c - >/dev/null; tar -xzf $f.tar.gz -C /tmp; mv $f/bin/gh \"$HOME/bin/gh\"; rm -rf $f $f.tar.gz"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Formatting",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--",
+        "--check"
+      ]
+    },
+    {
+      "name": "Clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "Tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked"
+      ]
+    }
+  ]
+}
