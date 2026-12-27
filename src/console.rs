@@ -10,7 +10,7 @@ pub async fn run(app: &str, no_browser: bool) -> AgentResult<()> {
     ignore_input();
     println!("GifGun Agent {}", env!("CARGO_PKG_VERSION"));
     println!(
-        "Opening a separate editor workspace. Sign in and approve the connection in the browser."
+        "Opening a separate editor workspace. Sign in if needed. The editor connects without approval."
     );
     run_session(app, no_browser).await
 }
@@ -52,7 +52,7 @@ async fn run_session(app: &str, no_browser: bool) -> AgentResult<()> {
             match current {
                 LauncherStatus::Waiting => println!("Waiting for the editor."),
                 LauncherStatus::ApprovalPending => {
-                    println!("Approve this connection in the browser.")
+                    println!("Connecting the editor.")
                 }
                 LauncherStatus::Connected => println!(
                     "Connected. Copy the following instruction into your AI agent:\n\n--- AI instruction ---\n{instruction}\n--- End of AI instruction ---"

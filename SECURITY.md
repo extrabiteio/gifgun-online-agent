@@ -20,7 +20,7 @@ Changes must preserve these boundaries:
 
 - Loopback-only network binding
 - Exact browser-origin checks
-- Explicit browser approval
+- Explicit browser approval for a connection to an open editor tab. An editor that the bridge opens for its own session connects without approval.
 - Separate browser and command credentials
 - Expiring pairing instructions
 - Exact editor-contract compatibility

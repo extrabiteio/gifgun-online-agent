@@ -7,7 +7,7 @@ Use short, direct sentences for new or changed English text. Use one term for on
 ## Security boundaries
 
 - Keep the server bound to loopback.
-- Keep exact browser-origin checks and explicit browser approval.
+- Keep exact browser-origin checks. Keep explicit browser approval for a copied pairing instruction. An editor that the bridge opens for its own session connects without approval; the browser sends that approval request itself.
 - Keep browser and command credentials separate.
 - Keep pairing instructions short-lived.
 - Keep session data private on disk.
