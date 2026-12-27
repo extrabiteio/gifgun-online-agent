@@ -355,7 +355,7 @@ async fn pair() -> AgentResult<()> {
 fn open_editor(app: &str, no_browser: bool) -> AgentResult<()> {
     let pending = PendingEditor::start(app, no_browser, false)?;
     output(
-        json!({ "sessionId": pending.session_id, "workspaceId": pending.session_id, "port": pending.port, "status": "waiting", "editorUrl": pending.editor_url.as_str(), "next": "Sign in and approve this agent in the editor. Use --session with this sessionId for every command." }),
+        json!({ "sessionId": pending.session_id, "workspaceId": pending.session_id, "port": pending.port, "status": "waiting", "editorUrl": pending.editor_url.as_str(), "next": "Sign in to the editor if needed. It connects without approval. Use --session with this sessionId for every command." }),
     )?;
     pending.detach()
 }
