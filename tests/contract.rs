@@ -60,6 +60,59 @@ fn embedded_contract_matches_every_browser_fixture() {
 }
 
 #[test]
+fn server_and_blood_operations_validate_their_inputs() {
+    let contract = NativeContract::load_embedded().unwrap();
+    for capability in [
+        "render.get_server_status",
+        "render.start_server",
+        "render.clear_server",
+    ] {
+        assert!(
+            contract
+                .validate_capability_input(capability, &serde_json::json!({}))
+                .is_ok()
+        );
+        assert!(
+            contract
+                .validate_capability_input(capability, &serde_json::json!({"unexpected": true}))
+                .is_err()
+        );
+        assert!(
+            contract
+                .validate_command(&serde_json::json!({
+                    "requestId": "synthetic-server-request",
+                    "protocol": contract.protocol(),
+                    "contractDigest": contract.digest(),
+                    "capabilityId": capability,
+                    "input": {}
+                }))
+                .is_ok()
+        );
+    }
+
+    assert!(
+        contract
+            .validate_capability_input(
+                "layer.check_blood_source",
+                &serde_json::json!({"layerId": "synthetic-layer"}),
+            )
+            .is_ok()
+    );
+    for input in [
+        serde_json::json!({}),
+        serde_json::json!({"layerId": ""}),
+        serde_json::json!({"layerId": 1}),
+        serde_json::json!({"layerId": "synthetic-layer", "unexpected": true}),
+    ] {
+        assert!(
+            contract
+                .validate_capability_input("layer.check_blood_source", &input)
+                .is_err()
+        );
+    }
+}
+
+#[test]
 fn rejects_corrupt_or_network_referencing_manifests() {
     let invalid_json = NativeContract::from_json("not-json").unwrap_err();
     assert!(invalid_json.to_string().contains("manifest"));

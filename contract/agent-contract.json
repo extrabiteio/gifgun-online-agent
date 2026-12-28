@@ -1264,6 +1264,23 @@
       }
     },
     {
+      "id": "layer.check_blood_source",
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "layerId": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "layerId"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "layer.set_animation_source",
       "input": {
         "additionalProperties": false,
@@ -2433,6 +2450,30 @@
       }
     },
     {
+      "id": "render.get_server_status",
+      "input": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "id": "render.start_server",
+      "input": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "id": "render.clear_server",
+      "input": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
       "id": "render.dismiss",
       "input": {
         "additionalProperties": false,
@@ -2466,7 +2507,7 @@
       }
     }
   ],
-  "contractDigest": "gifgun-editor-v1-9d82789060a9c0a1",
+  "contractDigest": "gifgun-editor-v1-b46062ec6b4683eb",
   "formatVersion": 1,
   "protocol": {
     "major": 1,
